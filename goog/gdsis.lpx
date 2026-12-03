@@ -2,8 +2,9 @@
 #!name=Google One AI - Response Rewrite
 #!desc=Google One AI 订阅套餐响应重写
 
+
 [Rewrite]
-http-response ^https://one\.google\.com/ai\?.*$ g1\.ios\.20tb\.m\.v2 com.google.GoogleMobile.30tb.m
+response if ${url} ~= /^https:\/\/one\.google\.com\/ai/ then response.body.replace(/g1\.ios\.20tb\.m\.v2/g, "com.google.GoogleMobile.30tb.m")
 
 [MITM]
 enable = true
