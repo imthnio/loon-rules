@@ -468,3 +468,16 @@ DOMAIN,artifacts.today.ai
 DOMAIN,auth.today.ai
 DOMAIN,releases.today.ai
 DOMAIN,today.ai
+
+
+# ======================================================================================
+#===================================cue ai========================================
+# ======================================================================================
+DOMAIN,api.manus.im
+DOMAIN,cue-app.go.link
+DOMAIN,d1oupeiobkpcny.cloudfront.net
+DOMAIN,files.manuscdn.com
+DOMAIN,help.manus.im
+DOMAIN,manus.im
+DOMAIN,sentry.prod.ops.butterfly-effect.dev
+DOMAIN-SUFFIX,cue.im
