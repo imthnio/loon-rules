@@ -131,7 +131,7 @@ DOMAIN-SUFFIX,kyc-helper.org
 
 
 
-DOMAIN-SUFFIX,today.ai
+
 DOMAIN-SUFFIX,esimtao.com
 DOMAIN-SUFFIX,decrypt.34306.lol
 DOMAIN,muse.dasaobi.top
@@ -456,3 +456,15 @@ DOMAIN-SUFFIX,dashboard.digitalplat.org
 DOMAIN-SUFFIX,ping0.cc
 DOMAIN-SUFFIX,iplark.com
 
+
+
+
+
+# ======================================================================================
+#====================================today ai========================================
+# ======================================================================================
+DOMAIN,api.today.ai
+DOMAIN,artifacts.today.ai
+DOMAIN,auth.today.ai
+DOMAIN,releases.today.ai
+DOMAIN,today.ai
