@@ -595,39 +595,60 @@ IP-CIDR6,2a03:2880::/32,no-resolve
 #####Twitter推特+x+x ai+grok+spacex+spacex ai+cursor#######################
 ####################################################################
 
-DOMAIN,customer-2e1tboz44jozie4a.cloudflarestream.com
-DOMAIN,d1muhwhmpsz4u8.cloudfront.net
-DOMAIN,grok.onelink.me
-DOMAIN,starlink.readme.io
-DOMAIN,starlink.typeform.com
+# X / Twitter
+DOMAIN,twttr-release-eng-ios.firebaseio.com
 DOMAIN-SUFFIX,ads-twitter.com
 DOMAIN-SUFFIX,cms-twdigitalassets.com
-DOMAIN-SUFFIX,cursor.com
-DOMAIN-SUFFIX,cursor.sh
+DOMAIN-SUFFIX,periscope.tv
+DOMAIN-SUFFIX,pscp.tv
+DOMAIN-SUFFIX,t.co
+DOMAIN-SUFFIX,tellapart.com
+DOMAIN-SUFFIX,tweetdeck.com
+DOMAIN-SUFFIX,twimg.com
+DOMAIN-SUFFIX,twitpic.com
+DOMAIN-SUFFIX,twitter.biz
+DOMAIN-SUFFIX,twitter.com
+DOMAIN-SUFFIX,twitter.jp
+DOMAIN-SUFFIX,twittercommunity.com
+DOMAIN-SUFFIX,twitterflightschool.com
+DOMAIN-SUFFIX,twitterinc.com
+DOMAIN-SUFFIX,twitteroauth.com
+DOMAIN-SUFFIX,twitterstat.us
+DOMAIN-SUFFIX,twtrdns.net
+DOMAIN-SUFFIX,twttr.com
+DOMAIN-SUFFIX,twttr.net
+DOMAIN-SUFFIX,twvid.com
+DOMAIN-SUFFIX,vine.co
+DOMAIN-SUFFIX,x.com
+
+# xAI / Grok
+DOMAIN,grok.onelink.me
+DOMAIN,grok.spacex.com
 DOMAIN-SUFFIX,grok.com
 DOMAIN-SUFFIX,grok.me
 DOMAIN-SUFFIX,grokbot.com
 DOMAIN-SUFFIX,grokipedia.com
 DOMAIN-SUFFIX,grokusercontent.com
-DOMAIN-SUFFIX,periscope.tv
-DOMAIN-SUFFIX,pscp.tv
-DOMAIN-SUFFIX,spacex.com
-DOMAIN-SUFFIX,spacexsi.com
+DOMAIN-SUFFIX,x.ai
+
+# SpaceX / Starlink
+DOMAIN,spacex-starlink.firebaseio.com
+DOMAIN,starlink.readme.io
+DOMAIN,starlink.typeform.com
+DOMAIN,www.spacex.com
 DOMAIN-SUFFIX,starlink.com
 DOMAIN-SUFFIX,starlinkisp.net
-DOMAIN-SUFFIX,t.co
-DOMAIN-SUFFIX,tweetdeck.com
-DOMAIN-SUFFIX,twimg.com
-DOMAIN-SUFFIX,twitter.com
-DOMAIN-SUFFIX,twitter.jp
-DOMAIN-SUFFIX,twitter.map.fastly.net
-DOMAIN-SUFFIX,twittercommunity.com
-DOMAIN-SUFFIX,twitterinc.com
-DOMAIN-SUFFIX,twitterstat.us
-DOMAIN-SUFFIX,twtrdns.net
-DOMAIN-SUFFIX,twttr.com
-DOMAIN-SUFFIX,x.ai
-DOMAIN-SUFFIX,x.com
+
+# Cursor
+DOMAIN,api2.cursor.sh
+DOMAIN,api3.cursor.sh
+DOMAIN,auth.cursor.com
+
+# 其他第三方托管 / CDN
+DOMAIN,api-project-49625052041.firebaseio.com
+DOMAIN,customer-2e1tboz44jozie4a.cloudflarestream.com
+DOMAIN,d1muhwhmpsz4u8.cloudfront.net
+
 
 
 
