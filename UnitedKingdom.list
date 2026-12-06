@@ -2125,6 +2125,20 @@ DOMAIN-SUFFIX,bunq.uk
 
 
 
+####################################################################
+########################意大利银行satispay##########################
+####################################################################
+DOMAIN,8a3acaf99055.eu-west-1.sdk.awswaf.com
+DOMAIN,satispay-732.appspot.com
+DOMAIN,satispay-732.firebaseio.com
+DOMAIN,satispay.onelink.me
+DOMAIN,satispaysupport.zendesk.com
+DOMAIN-SUFFIX,satispay.co.uk
+DOMAIN-SUFFIX,satispay.com
+DOMAIN-SUFFIX,satispay.de
+DOMAIN-SUFFIX,satispay.eu
+DOMAIN-SUFFIX,satispay.it
+
 
 #======================================================================================
 #===========================德国o2====================================
