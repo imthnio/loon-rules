@@ -481,3 +481,16 @@ DOMAIN,help.manus.im
 DOMAIN,manus.im
 DOMAIN,sentry.prod.ops.butterfly-effect.dev
 DOMAIN-SUFFIX,cue.im
+
+
+
+# ======================================================================================
+#=================================pickle ai======================================
+# ======================================================================================
+DOMAIN,d3h202kifjtcwm.cloudfront.net
+DOMAIN,interactive-character-alpha.vercel.app
+DOMAIN,interactive-character-five.vercel.app
+DOMAIN,pickle-u5w3ao7e.livekit.cloud
+DOMAIN-SUFFIX,pickle.com
+DOMAIN-SUFFIX,picklemem.com
+
