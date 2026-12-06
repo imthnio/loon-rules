@@ -3,6 +3,11 @@
 ####################################################################
 
 DOMAIN,ai.google.dev
+DOMAIN,antigravity-cli-auto-updater-974169037036.us-central1.run.app
+DOMAIN,antigravity-hub-auto-updater-974169037036.us-central1.run.app
+DOMAIN,antigravity-ide-auto-updater-974169037036.us-central1.run.app
+DOMAIN,api.deps.dev
+DOMAIN,cable.ua5v.com
 DOMAIN,cal.new
 DOMAIN,docs.new
 DOMAIN,forms.new
