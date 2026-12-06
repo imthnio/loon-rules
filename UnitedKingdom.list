@@ -1108,41 +1108,6 @@ DOMAIN-SUFFIX,satispay.eu
 DOMAIN-SUFFIX,satispay.it
 
 
-#======================================================================================
-#===========================德国o2====================================
-#======================================================================================
-DOMAIN-SUFFIX,mnc003.mcc262.pub.3gppnetwork.org
-DOMAIN-SUFFIX,mnc007.mcc262.pub.3gppnetwork.org
-IP-CIDR,62.52.52.30/32,no-resolve
-IP-CIDR,213.20.31.8/32,no-resolve
-IP-CIDR,213.20.151.16/32,no-resolve
-IP-CIDR,213.20.175.56/32,no-resolve
-DOMAIN-SUFFIX,o2online.de
-DOMAIN-SUFFIX,o2.de
-DOMAIN-SUFFIX,o2business.de
-DOMAIN-SUFFIX,o2service.de
-DOMAIN-SUFFIX,o9.de
-DOMAIN-SUFFIX,telefonica.de
-DOMAIN-SUFFIX,blau.de
-DOMAIN-SUFFIX,fonic.de
-DOMAIN-SUFFIX,alditalk.de
-DOMAIN-SUFFIX,alditalk-kundenbetreuung.de
-DOMAIN-SUFFIX,alditalk-kundenportal.de
-DOMAIN-SUFFIX,meinalditalk.de
-DOMAIN-SUFFIX,ayyildiz.de
-DOMAIN-SUFFIX,nettokom.de
-DOMAIN-SUFFIX,whatsappsim.de
-DOMAIN-SUFFIX,aetkasmart.de
-DOMAIN-SUFFIX,eplus.de
-DOMAIN-SUFFIX,ortelmobile.de
-DOMAIN,api-o2de.mytelco.io
-DOMAIN,api-blaude.mytelco.io
-DOMAIN,gvp.telefonica.com
-DOMAIN,media.gvp.telefonica.com
-DOMAIN,wvcypherdrm.gvp.telefonica.com
-DOMAIN,contentapi-de.cdn.telefonica.com
-DOMAIN,canoway-de.cdn.telefonica.com
-DOMAIN,nnrs-d.cdn.telefonica.com
 
 
 
@@ -1163,15 +1128,7 @@ DOMAIN-SUFFIX,giffgaff.design
 DOMAIN-SUFFIX,giffgaffrecycle.com
 USER-AGENT,giffgaff*
 
-####################################################################
-#######################德国Vodafone——Wi-Ficalling##########################
-####################################################################
-DOMAIN,epdg.epc.drz1.vodafone-ip.de
-DOMAIN-SUFFIX,mnc002.mcc262.pub.3gppnetwork.org
-DOMAIN-SUFFIX,mnc009.mcc262.pub.3gppnetwork.org
-IP-CIDR,139.7.117.160/28,no-resolve
-DOMAIN-SUFFIX,meinvodafone.de
-DOMAIN-SUFFIX,vodafone.com
+
 
 
 
@@ -1205,13 +1162,7 @@ DOMAIN-SUFFIX,aa.net.uk
 
 
 
-####################################################################
-#####################德国代收扫描#########################
-####################################################################
-DOMAIN-SUFFIX,clevver.io
-DOMAIN-SUFFIX,clevvermail.com
-DOMAIN,clevver.eu.auth0.com
-DOMAIN-SUFFIX,dropscan.de
+
 
 
 
