@@ -1,9 +1,9 @@
-# 美颜相机 loon 插件 —— 会员常驻（适配 13.4.80）
-## 用法：PLUGIN 段另存为 com.meitu.myxj.lpx；SCRIPT 段另存为 scripts/vip_forever.js；然后按 README 的安装步骤导入
+# 美颜相机 loon 插件 —— 会员全开（适配 13.4.80）
+## 用法：PLUGIN 段另存为 com.meitu.myxj.lpx；SCRIPT 段另存为 scripts/vip_forever.js；按 README 安装，装前先开「跳过证书校验」
 
 ===PLUGIN===
-#!name = 美颜相机 会员常驻
-#!desc = 只做会员常驻：会员与权益接口的会员标志置真、到期时间改到 2100，时间格式按原样保形。不做任何去广告。适配 13.4.80，纯网络层，不越狱不改包。若开 MitM 后 App 整片网络报错，先在 Loon 的 MitM 设置打开「跳过证书校验」；仍报错说明被 TrustKit 钉死，此时插件整体不生效。
+#!name = 美颜相机 会员全开
+#!desc = 破解式会员：会员标志置真、到期改到 2100、权益列表全开、权益校验接口放行、米豆余额改大，AI 类功能不因点数不足被拦。适配 13.4.80，纯网络层，不越狱不改包。服务端真实扣费不改，余额只是本地显示。若开 MitM 后 App 整片报网络错，必须在 Loon 的 MitM 设置打开「跳过证书校验」——本 App 用 TrustKit 钉死了 meiyan.com 全子域。
 #!openUrl = https://github.com/Peng-YM/Loon-Gallery
 #!author = lead
 #!tag = 美颜相机,会员
@@ -14,36 +14,46 @@
 #!date = 2026-12-09
 
 [Argument]
-enable_vip = switch,true,tag=会员常驻,desc=把会员/权益响应里的会员标志置真、到期时间改到 2100。只改响应，不影响真实续费与退款
+enable_vip = switch,true,tag=会员与权益,desc=会员标志置真、到期改到 2100、权益项（usable/enabled/expire）全开
+enable_quota = switch,true,tag=权益校验与额度,desc=让权益校验接口全部放行、次数与米豆余额改大，AI 功能不被点数拦。服务端扣费仍真实发生
 
 [Rule]
-# QUIC 不进 MitM，会把改写整个绕过去，所以先只把会员接口这一族域的 QUIC 掐掉
+# QUIC 既不进 MitM 也不进 Rewrite，先把会员接口这一族掐掉，否则改写整个被绕过
 AND,((DOMAIN-SUFFIX, meiyan.com), (PROTOCOL, QUIC)),REJECT
 
 [Mitm]
 hostname = api.meiyan.com, preapi.meiyan.com, betaapi.meiyan.com, pre2api.meiyan.com
 
 [Script]
-# 会员/权益接口，旧语法 + 本地相对路径；enabled 绑定开关，关掉开关即整条失效
-http-response ^https:\/\/(?:api|preapi|betaapi|pre2api)\.meiyan\.com\/(?:v\d+\/)?(?:user\/(?:vip_info|vip_info_by_group|rights_info|rights_list|login_vip_check)|function\/user\/check|vip\/entrance_permission)(\.json)? script-path=scripts/vip_forever.js, requires-body=true, enabled={enable_vip}, timeout=10, tag=会员改写
+# 会员信息 / 权益列表：展示位与到期时间一起改，否则只亮图标不给用
+http-response ^https:\/\/(?:api|preapi|betaapi|pre2api)\.meiyan\.com\/(?:v\d+\/)?(?:user\/(?:vip_info|vip_info_by_group|rights_info|rights_list|login_vip_check)|vip\/entrance_permission)(\.json)? script-path=scripts/vip_forever.js, requires-body=true, enabled={enable_vip}, timeout=10, tag=会员与权益
+
+# 权益校验 / 消耗 / 米豆余额：这里一改，功能才真的放行
+http-response ^https:\/\/(?:api|preapi|betaapi|pre2api)\.meiyan\.com\/(?:v\d+\/)?(?:function\/user\/(?:check|consume)|meidou\/account\/balance)(\.json)? script-path=scripts/vip_forever.js, requires-body=true, enabled={enable_quota}, timeout=10, tag=权益校验与额度
 ===END PLUGIN===
 
 ===SCRIPT: vip_forever.js===
-/* 会员/权益响应改写 —— BeautyCam 13.4.80
- * 契约：Response Script，requires_body=true（body 为字符串）；失败一律 $done({}) 原样放行
- * 依据：Android 同版本 dex 的字段名候选（is_vip/isvip/vip_type/expire_time/expired_at/rights）
- *       —— 无 HAR 对位，故按"键名语义 + 父键语义"泛化改写，并保留原类型与时间格式
+/* 会员 / 权益 / 额度改写 —— BeautyCam 13.4.80
+ * 契约：Response Script，requires_body=true（body 为字符串）；非 JSON 或异常一律 $done({}) 放行
+ * 三种模式按 URL 分流：
+ *   balance —— 米豆余额改大，AI 类功能不因点数不足被拦
+ *   check   —— 权益校验/消耗接口，把布尔权限打开、次数改大
+ *   vip     —— 会员信息/权益列表，会员标志置真、到期改到 2100、权益项全开
+ * 证据等级：B（同版本 Android dex 的字段名与路径），未在真实响应里核对过
  */
 (function () {
-  var MS_FUTURE = 4102444800000;      /* 2100-01-01T00:00:00Z，毫秒 */
-  var S_FUTURE = 4102444800;          /* 同上，秒 */
+  var MS_FUTURE = 4102444800000;
+  var S_FUTURE = 4102444800;
   var STR_FUTURE = "2100-01-01 00:00:00";
+  var BIG = 9999999;
 
   var BOOL_RE = /^(is_?vip|isvip|is_?svip|is_?member|is_?pro|is_?forever|is_?permanent|is_?life_?vip|vip_?status|member_?status|vip_?flag|member_?flag)$/i;
   var LEVEL_RE = /^(vip_?type|vip_?level|vip_?grade|member_?level|member_?type|vip_?package_?type)$/i;
   var EXPIRE_RE = /(expire|expired|expiry|end_?time|end_?date|deadline|valid_?to|valid_?until|due_?time|expire_?at|expired_?at|expiration)/i;
-  var DUR_RE = /(days?|_?count|num|duration|remain|left|trial|seconds|_?hours?)/i;
-  var VIPISH_RE = /vip|member|right|privileg|permission|subscri/i;
+  var DUR_RE = /(days?|duration|trial|seconds|_?hours?)/i;
+  var VIPISH_RE = /vip|member|right|privileg|permission|entitle|subscri|function/i;
+  var COUNT_RE = /(count|times|quota|remain|left|balance|meidou|coin|point|credit)/i;
+  var SKIP_BOOL_RE = /(need_?pay|must_?pay|is_?guest|is_?expired|is_?new|can_?trial|trial|limit|limit_?reach)/i;
 
   function truthyLike(v) {
     if (v === true) return true;
@@ -51,13 +61,16 @@ http-response ^https:\/\/(?:api|preapi|betaapi|pre2api)\.meiyan\.com\/(?:v\d+\/)
     if (typeof v === "string") return (v === "true" || v === "1") ? v : "1";
     return 1;
   }
-
   function levelLike(v) {
     if (typeof v === "number") return v > 0 ? v : 1;
     if (typeof v === "string") return /^\d+$/.test(v) && parseInt(v, 10) > 0 ? v : "1";
     return 1;
   }
-
+  function bigLike(v) {
+    if (typeof v === "string") return String(BIG);
+    if (v === true) return true;
+    return BIG;
+  }
   function farLike(v) {
     if (typeof v === "number") return v >= 1e12 ? MS_FUTURE : S_FUTURE;
     if (typeof v === "string") {
@@ -71,27 +84,49 @@ http-response ^https:\/\/(?:api|preapi|betaapi|pre2api)\.meiyan\.com\/(?:v\d+\/)
     return STR_FUTURE;
   }
 
-  function walk(node, parentKey) {
-    if (Array.isArray(node)) {
-      for (var i = 0; i < node.length; i++) walk(node[i], parentKey);
-      return;
+  var MODE = "vip";
+  if (/meidou\/account\/balance/i.test($request.url)) MODE = "balance";
+  else if (/function\/user\/(check|consume)/i.test($request.url)) MODE = "check";
+
+  /* check 模式：这个接口的 key 就是功能名（beauty/video/…），无法靠命名判断，故整体翻真 */
+  function checkMode(node) {
+    if (Array.isArray(node)) { for (var i = 0; i < node.length; i++) checkMode(node[i]); return; }
+    if (!node || typeof node !== "object") return;
+    var keys = Object.keys(node);
+    for (var k = 0; k < keys.length; k++) {
+      var key = keys[k], v = node[key];
+      if (v && typeof v === "object") { checkMode(v); continue; }
+      if (typeof v === "boolean") {
+        node[key] = SKIP_BOOL_RE.test(key) ? v : true;
+      } else if (typeof v === "number" && COUNT_RE.test(key)) {
+        node[key] = BIG;
+      } else if (typeof v === "number" && EXPIRE_RE.test(key) && !DUR_RE.test(key)) {
+        node[key] = farLike(v);
+      } else if (typeof v === "string" && COUNT_RE.test(key) && /^\d+$/.test(v)) {
+        node[key] = String(BIG);
+      }
     }
+  }
+
+  function walk(node, parentKey) {
+    if (Array.isArray(node)) { for (var i = 0; i < node.length; i++) walk(node[i], parentKey); return; }
     if (!node || typeof node !== "object") return;
 
     var parentVipish = VIPISH_RE.test(parentKey || "");
     var keys = Object.keys(node);
     for (var k = 0; k < keys.length; k++) {
-      var key = keys[k];
-      var pk = parentKey ? parentKey + "." + key : key;
-      var v = node[key];
+      var key = keys[k], v = node[key], pk = parentKey ? parentKey + "." + key : key;
       walk(v, pk);
 
-      if (BOOL_RE.test(key) ||
-          (parentVipish && /^(enabled|is_?enable|valid|is_?valid|usable|available|permission|is_?on)$/i.test(key))) {
+      if (MODE === "balance") {
+        if (COUNT_RE.test(key) || (typeof node[key] === "number" && node[key] > 0)) node[key] = bigLike(node[key]);
+      } else if (BOOL_RE.test(key) ||
+          (parentVipish && /^(enabled|is_?enable|valid|is_?valid|usable|available|permission|is_?on|granted)$/i.test(key))) {
         node[key] = truthyLike(node[key]);
-      } else if (LEVEL_RE.test(key) ||
-          (parentVipish && /^(level|status|type)$/i.test(key))) {
+      } else if (LEVEL_RE.test(key) || (parentVipish && /^(level|status|type)$/i.test(key))) {
         node[key] = levelLike(node[key]);
+      } else if (COUNT_RE.test(key) && !DUR_RE.test(key) && (typeof node[key] === "number" || /^\d+$/.test(String(node[key] || "")))) {
+        node[key] = bigLike(node[key]);
       } else if (EXPIRE_RE.test(key) && !DUR_RE.test(key)) {
         node[key] = farLike(node[key]);
       }
@@ -101,77 +136,79 @@ http-response ^https:\/\/(?:api|preapi|betaapi|pre2api)\.meiyan\.com\/(?:v\d+\/)
   try {
     var raw = $response.body;
     if (typeof raw !== "string" || raw.length === 0) { $done({}); return; }
-    var trimmed = raw.replace(/^\uFEFF/, "").replace(/^\s+/, "");
-    if (trimmed.charAt(0) !== "{" && trimmed.charAt(0) !== "[") { $done({}); return; }
+    var t = raw.replace(/^\uFEFF/, "").replace(/^\s+/, "");
+    if (t.charAt(0) !== "{" && t.charAt(0) !== "[") { $done({}); return; }
 
     var json = JSON.parse(raw);
     if (!json || typeof json !== "object") { $done({}); return; }
-    walk(json, "");
 
-    console.log("[vip_forever] ok " + $request.url.split("?")[0]);
+    if (MODE === "check") checkMode(json);
+    else walk(json, "");
+
+    console.log("[vip] " + MODE + " " + $request.url.split("?")[0]);
     $done({ body: JSON.stringify(json) });
   } catch (e) {
-    console.log("[vip_forever] fail " + (e && e.message ? e.message : e));
+    console.log("[vip] fail " + (e && e.message ? e.message : e));
     $done({});
   }
 })();
 ===END SCRIPT===
 
 ===README===
-# 美颜相机 · 会员常驻
+# 美颜相机 · 会员全开
 
 | 项 | 值 |
 | --- | --- |
 | 适配版本 | 13.4.80（与 App Store 当前版本一致） |
 | 包名 | com.meitu.myxj |
 | 最低 Loon | 3.5.1(983)（用了 `enabled={}` 参数绑定） |
-| 取证方式 | 静态：IPA 包结构 + 同版本 Android dex + Loon 官方规范，**未跑真机抓包** |
-| 范围 | 只改会员态，**不含任何去广告** |
+| 取证方式 | 静态：IPA 包结构 + 同版本 Android dex + 官方规范，**未跑真机抓包** |
+| 范围 | 会员破解，不含去广告 |
 
-## 开关
+## 做了什么
 
-| 开关 | 默认 | 作用 |
+| 开关 | 默认 | 改什么 |
 | --- | --- | --- |
-| `enable_vip` | 开 | 会员/权益接口的 `is_vip`/`vip_type`/`expire*`/`rights` 置真、到期时间改到 2100，时间格式按原样保形。关掉即整条脚本失效 |
+| `enable_vip` | 开 | `is_vip`/`vip_type` 置真、`expire*` 改到 2100、`rights*` 里每项的 `usable`/`enabled`/`expire` 全开（展示位与校验位都改，否则只有图标能看、点进去还是要付费） |
+| `enable_quota` | 开 | `function/user/check` 布尔权限全放行、`consume` 次数改大、`meidou/account/balance` 余额改大——AI 类功能不再被"点数不足"拦住 |
+
+## 装之前必须做的一件事
+
+**开 MitM 后，先去 Loon 的 MitM 设置把「跳过证书校验」打开。** 这个 App 用 TrustKit 钉死了 7 个域，`meiyan.com` 还带全子域，正好压住 `api.meiyan.com`；不跳过校验，开 MitM 就是整片网络报错 + "啊哦！网络好像有问题"。
 
 ## 安装
 
-1. 把 `===PLUGIN===` 段另存为 `com.meitu.myxj.lpx`（走 GitHub URL 导入就用 `.lpx`；`.plugin` 也认，但仓库里统一用 lpx 更好），`===SCRIPT: vip_forever.js===` 段另存为 `vip_forever.js`。
-2. 两个文件放进「文件」App 同一目录，并在下面建 `scripts/`，把 `.js` 移进去（插件写的是相对路径）。
-3. Loon → 配置 → 插件 → 右上角「+」→ 从文件导入（或走 URL 导入，见第 9 节）。
-4. 前置：CA 证书已装且在「证书信任设置」里完全信任，MitM 开关已开，先用 Safari 开一个 https 站点确认能解密。
+1. `===PLUGIN===` 段另存为 `com.meitu.myxj.lpx`，`===SCRIPT: vip_forever.js===` 段另存为 `vip_forever.js`。
+2. 同一目录 + 下面建 `scripts/`，把 `.js` 放进去。
+3. Loon → 配置 → 插件 → `+` → 从文件导入。
+4. 前置：CA 证书完全信任、MitM 开、跳过证书校验开、Safari 能开 https 站点。
 
 ## 已知问题
 
-1. **没实测**。路径与字段名都是离线取的，赌错的表现是会员页没变化，一般不会把 App 弄崩。
-2. **TrustKit 钉证书**：包内对 7 个域强制钉死，`meiyan.com` 带全子域，正压在主接口上。开 MitM 后若整片网络报错，先在 Loon 的 MitM 设置点「跳过证书校验」；仍不行就是钉死，插件整体不生效。
-3. 会员字段名来自 **Android 同版本** dex，iOS 可能改名或加层包装。脚本按键名语义泛化匹配，改不到就是改不到，不会坏。
-4. gRPC / Protobuf / 私有加密的接口一律放过，脚本不硬改。
-5. 会员是本地响应改写，不是真开通：后台续费、退款、跨端权益仍按服务端；到期后本地继续显示会员。
-6. `function/user/check.json` 与"消耗权益"类接口同族，如果发现权益次数被清零，先把这条从 `[Script]` 正则里摘掉再试。
+1. **没实测**，字段名来自同版本 Android dex（证据等级 B/C），iOS 可能不同名；改不到就是会员页不变，不会崩。
+2. **pinning 是硬门槛**：跳过校验仍报错 → TrustKit 认死了 Loon 的 CA，此时只有关掉 MitM 才能上网，但那样会员也不生效。
+3. **服务端扣费没被改**：余额是本地显示改大，真实消耗仍记账，某些强校验 AI 功能可能过一阵又提示点数不足——重开 App 会再被改写一次。
+4. `consume` 接口被改写后，服务端返回的"实扣次数"可能被显示放大，对账以服务端为准。
+5. gRPC / Protobuf / 加密 body 一律放过不硬改。
+6. 只改响应，不改请求；带签名的接口（若有）不校验就能过，校验就会回落原样。
+7. 会员是本地欺骗，不是真开通：后台续费、退款、跨端权益仍按服务端。
 
 ## 回滚
 
-1. 关 `enable_vip` → 重载配置。
-2. 仍不对就停用整个插件。
-3. 杀 App → 清缓存或重装 → 重登 → 重启手机。
+1. 关 `enable_quota` → 重载配置。
+2. 再关 `enable_vip`。
+3. 还乱就停用整个插件。
+4. 杀 App → 清缓存或重装 → 重登。
 
 ## 证据
 
-`~/rea-work/com.meitu.myxj/evidence/`：`law-checklist.txt`（12 条规范核对，带官方文档 `文件:行`）、`probe-report.txt`（加密二进制、钉证书 7 域、接口归属）、`android-static-hints.txt`（会员接口与字段候选）、`style-note.txt`、`tmp/loondocs-reference/`（8 篇原文快照）。
+`~/rea-work/com.meitu.myxj/evidence/`：`law-checklist.txt`（12 条规范核对）、`probe-report.txt`（TrustKit 钉的 7 个域、SDK 清单）、`android-static-hints.txt`（会员路径与字段候选）、`style-note.txt`、`tmp/loondocs-reference/`。
 
 ## 版本升级后怎么改
 
-1. 开 MitM 抓一轮冷启 + 会员页，导出 HAR。
-2. 搜 `vip_info`，确认主机名与路径是否还叫这个。
-3. 看响应里 `is_vip` / `expire_time` 还在不在，改名就只改 `vip_forever.js` 的正则。
-4. 若主接口换了主机名，同步改 `[Mitm]` 与 QUIC 那条规则。
-5. 改 `#!date` 与 `#!desc` 里的适配版本，重新导入。
-
-## 9. 想放 GitHub 分发
-
-- 扩展名用 `.lpx`（`.plugin` 也能被识别，但官方工具链、URL 导入的默认名都是 `.lpx`；`.lpxe` 是加密包，要用加密工具生成，不是改后缀）。
-- 目录保持 `插件.lpx` + `scripts/vip_forever.js` 的相对结构：URL 导入时 Loon 会把相对引用的脚本一起拉下来并改写成 `scripts/01-xxx.js`。
-- 若要挂 `#!source` 防篡改提示，哈希算的是**用户实际会粘的那个完整 URL**，多个镜像用英文逗号分隔：
-  `printf '%s' 'https://raw.githubusercontent.com/<你>/<仓库>/main/BeautyCam.lpx' | shasum -a 256`
+1. 开 MitM 抓一轮会员页，导出 HAR。
+2. 搜 `vip_info`，确认主机与路径没变。
+3. 看响应里 `is_vip`/`expire_time` 是否还在，改名就改 `vip_forever.js` 的正则。
+4. 若主接口换域名，同步改 `[Mitm]` 与 QUIC 规则。
+5. 改 `#!date` 与 `#!desc` 里的版本号，重新导入。
 ===END README===
