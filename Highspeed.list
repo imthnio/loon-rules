@@ -42,7 +42,7 @@ IP-CIDR6,2a0a:f280::/32,no-resolve
 
 
 #######################################################################################
-######################Discord_GitHub_Reddit##############################################
+######################Discord_GitHub_Reddit-gitlab##############################################
 #######################################################################################
 DOMAIN,adept-ethos-91518.firebaseio.com
 DOMAIN,amp-reddit-com.cdn.ampproject.org
@@ -137,6 +137,10 @@ DOMAIN-SUFFIX,reddituploads.com
 DOMAIN-SUFFIX,repo.new
 DOMAIN-SUFFIX,thegithubshop.com
 DOMAIN-SUFFIX,watchanimeattheoffice.com
+DOMAIN-SUFFIX,gitlab-static.net
+DOMAIN-SUFFIX,gitlab.com
+DOMAIN-SUFFIX,gitlab.io
+DOMAIN-SUFFIX,gitlab.net
 
 
 
