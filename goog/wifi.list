@@ -1,0 +1,13 @@
+##################################################################
+#######################无限暖暖#######################
+##################################################################
+#国际版
+DOMAIN,assets.papegames.com
+DOMAIN,cmscdn.papegames.com
+DOMAIN-SUFFIX,infoldgames.com
+#国内
+DOMAIN-SUFFIX,diezhi.net
+DOMAIN-SUFFIX,nikkigames.cn
+DOMAIN-SUFFIX,nuanpaper.com
+DOMAIN-SUFFIX,papegames.cn
+DOMAIN-SUFFIX,papegames.com
