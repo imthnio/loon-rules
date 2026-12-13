@@ -1208,7 +1208,25 @@ DOMAIN-SUFFIX,satispay.it
 
 
 
-
+####################################################################
+########################stripe##########################
+####################################################################
+DOMAIN,android-dashboard-196422.firebaseio.com
+DOMAIN-SUFFIX,increment.com
+DOMAIN-SUFFIX,link.co
+DOMAIN-SUFFIX,link.com
+DOMAIN-SUFFIX,onelink.com
+DOMAIN-SUFFIX,stripe-terminal-local-reader.net
+DOMAIN-SUFFIX,stripe.com
+DOMAIN-SUFFIX,stripe.dev
+DOMAIN-SUFFIX,stripe.events
+DOMAIN-SUFFIX,stripe.global
+DOMAIN-SUFFIX,stripe.me
+DOMAIN-SUFFIX,stripe.network
+DOMAIN-SUFFIX,stripe.partners
+DOMAIN-SUFFIX,stripe.press
+DOMAIN-SUFFIX,stripecdn.com
+DOMAIN-SUFFIX,stripesessions.com
 
 
 ####################################################################
