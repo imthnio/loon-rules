@@ -863,6 +863,32 @@ DOMAIN-SUFFIX,saasexch.io
 DOMAIN-SUFFIX,sintral.io
 
 
+####################################################################
+#############################trading-212###########################
+####################################################################
+DOMAIN,android-trading-212---phone.appspot.com
+DOMAIN,android-trading-212-phone.firebaseapp.com
+DOMAIN,android-trading-212-phone.firebaseio.com
+DOMAIN,d2iuv7nw9pip8z.cloudfront.net
+DOMAIN,d32fy55gteuv50.cloudfront.net
+DOMAIN,d35f9ya1pk1gc2.cloudfront.net
+DOMAIN,trading212-assets.s3.eu-central-1.amazonaws.com
+DOMAIN,trading212.hosted-by-discourse.com
+DOMAIN,trading212.onelink.me
+DOMAIN,trading212.zendesk.com
+DOMAIN,trading2129704.zendesk.com
+DOMAIN,trading212equities.s3.eu-central-1.amazonaws.com
+DOMAIN-SUFFIX,azmsoft.com
+DOMAIN-SUFFIX,t212.cc
+DOMAIN-SUFFIX,trading212.co.uk
+DOMAIN-SUFFIX,trading212.com
+DOMAIN-SUFFIX,trading212.de
+DOMAIN-SUFFIX,trading212.es
+DOMAIN-SUFFIX,trading212.fr
+DOMAIN-SUFFIX,trading212.it
+DOMAIN-SUFFIX,trading212.nl
+DOMAIN-SUFFIX,trading212.pl
+
 
 ####################################################################
 ##############################n26银行############################
