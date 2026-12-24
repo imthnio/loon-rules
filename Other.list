@@ -548,3 +548,28 @@ DOMAIN-SUFFIX,vast.ai
 DOMAIN-SUFFIX,civitai.com
 DOMAIN-SUFFIX,huggingface.co
 DOMAIN-SUFFIX,comfy.org
+
+
+
+# ======================================================================================
+#===============================wacom=====================================
+# ======================================================================================
+DOMAIN,avalon-qa.azurewebsites.net
+DOMAIN,avalon-staging-api-fd-dvfsgkecg2grgse3.a03.azurefd.net
+DOMAIN,wacom.zendesk.com
+DOMAIN,wus-rsg-wacom-prs-qa.azurewebsites.net
+DOMAIN-SUFFIX,wacom-europe.com
+DOMAIN-SUFFIX,wacom.asia
+DOMAIN-SUFFIX,wacom.co.jp
+DOMAIN-SUFFIX,wacom.co.uk
+DOMAIN-SUFFIX,wacom.com
+DOMAIN-SUFFIX,wacom.com.cn
+DOMAIN-SUFFIX,wacom.com.sg
+DOMAIN-SUFFIX,wacom.com.tw
+DOMAIN-SUFFIX,wacom.de
+DOMAIN-SUFFIX,wacom.es
+DOMAIN-SUFFIX,wacom.eu
+DOMAIN-SUFFIX,wacom.it
+DOMAIN-SUFFIX,wacom.jp
+DOMAIN-SUFFIX,wacom.nl
+DOMAIN-SUFFIX,yuify.com
