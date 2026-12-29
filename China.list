@@ -340,6 +340,49 @@ IP-CIDR,103.151.150.0/23,no-resolve
 
 
 
+################################################################################################
+##############################################微信##########################################
+################################################################################################
+DOMAIN,amsweb-cdn-gz-1258344696.file.myqcloud.com
+DOMAIN,apd-pcdnwxlogin.teg.tencent-cloud.net
+DOMAIN,ark-release-1251316161.file.myqcloud.com
+DOMAIN,bot-resource-1251316161.file.myqcloud.com
+DOMAIN,galileotelemetry.tencent.com
+DOMAIN,relayserver.tencent.com
+DOMAIN,rule.tencent.com
+DOMAIN,store.mp.video.tencent-cloud.com
+DOMAIN,synserver.tencent.com
+DOMAIN,synserver2.tencent.com
+DOMAIN,synserver3.tencent.com
+DOMAIN,synserver4.tencent.com
+DOMAIN,tangram-1251316161.file.myqcloud.com
+DOMAIN,tpstelemetry.tencent.com
+DOMAIN,vat-zplan-1251316161.file.myqcloud.com
+DOMAIN,zplan-image-1300343094.cos.ap-nanjing.myqcloud.com
+DOMAIN-SUFFIX,cdn-go.cn
+DOMAIN-SUFFIX,gtimg.cn
+DOMAIN-SUFFIX,gtimg.com
+DOMAIN-SUFFIX,idqqimg.com
+DOMAIN-SUFFIX,iot-tencent.com
+DOMAIN-SUFFIX,myapp.com
+DOMAIN-SUFFIX,qlogo.cn
+DOMAIN-SUFFIX,qpic.cn
+DOMAIN-SUFFIX,qq.com
+DOMAIN-SUFFIX,qq.com.cn
+DOMAIN-SUFFIX,qzone.com
+DOMAIN-SUFFIX,servicewechat.com
+DOMAIN-SUFFIX,tencent.im
+DOMAIN-SUFFIX,tenpay.com
+DOMAIN-SUFFIX,url.cn
+DOMAIN-SUFFIX,wechat.com
+DOMAIN-SUFFIX,wechatlegal.net
+DOMAIN-SUFFIX,wechatos.net
+DOMAIN-SUFFIX,wechatpay.cn
+DOMAIN-SUFFIX,wechatpay.com
+DOMAIN-SUFFIX,weixin.com
+DOMAIN-SUFFIX,weixinbridge.com
+DOMAIN-SUFFIX,weixinsxy.com
+DOMAIN-SUFFIX,weiyun.com
 
 
 
