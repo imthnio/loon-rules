@@ -1,5 +1,5 @@
 #!name = Google CN 域名跳转
-#!desc = 将 Google 中国主站、地图和翻译以 307 跳转到国际版，保留路径和查询参数。HTTPS 需开启 MitM 并信任证书。
+#!desc = 将 Google 中国主站、地图和翻译以 307 跳转到国际版，保留查询参数，跳过联网检测。请开启复写，HTTPS 还需开启 MitM 并信任证书。
 #!author = your98k（原规则）, imthnio（Loon 适配）
 #!homepage = https://github.com/imthnio/loon-rules/blob/main/goog/GoogleCN.plugin
 #!icon = https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/google.png
@@ -10,10 +10,18 @@
 # https://github.com/your98k/Rule-Hub/blob/main/Stash/Google.stoverride
 
 [Rewrite]
-^https?://(?:www\.)?google\.cn(?=/|\?|$) 307 https://www.google.com
-^https?://(?:www\.)?g\.cn(?=/|\?|$) 307 https://www.google.com
-^https?://(?:ditu|maps)\.google\.cn(?=/|\?|$) 307 https://maps.google.com
-^https?://translate\.google\.cn(?=/|\?|$) 307 https://translate.google.com
+# 仅匹配各协议的默认端口。联网检测需要原站直接返回 204。
+^(?i:http://(?:www\.)?(?:google|g)\.cn)(?::80)?(?=[/?]|$)(?!/generate_204(?:\?|$)) 307 https://www.google.com
+^(?i:https://(?:www\.)?(?:google|g)\.cn)(?::443)?(?=[/?]|$)(?!/generate_204(?:\?|$)) 307 https://www.google.com
+
+# 地图首页及首页查询直接到 /maps，其他路径保留原版映射。
+^(?i:http://(?:ditu|maps)\.google\.cn)(?::80)?/?(?=\?|$) 307 https://www.google.com/maps
+^(?i:https://(?:ditu|maps)\.google\.cn)(?::443)?/?(?=\?|$) 307 https://www.google.com/maps
+^(?i:http://(?:ditu|maps)\.google\.cn)(?::80)?(?=/[^?])(?!/generate_204(?:\?|$)) 307 https://maps.google.com
+^(?i:https://(?:ditu|maps)\.google\.cn)(?::443)?(?=/[^?])(?!/generate_204(?:\?|$)) 307 https://maps.google.com
+
+^(?i:http://translate\.google\.cn)(?::80)?(?=[/?]|$)(?!/generate_204(?:\?|$)) 307 https://translate.google.com
+^(?i:https://translate\.google\.cn)(?::443)?(?=[/?]|$)(?!/generate_204(?:\?|$)) 307 https://translate.google.com
 
 [Mitm]
 hostname = google.cn, www.google.cn, g.cn, www.g.cn, ditu.google.cn, maps.google.cn, translate.google.cn
