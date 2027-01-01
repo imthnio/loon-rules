@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 BANK = Path(os.environ.get("BANK_DIR", Path(__file__).resolve().parents[1] / "bank"))
-VARIANTS = {"": None, "-AliDNS": "223.6.6.6", "-DNSPod": "1.12.12.12"}
+VARIANTS = {"": None, "-AliDNS": "223.6.6.6", "-DNSPod": "doh.pub"}
 
 
 def sections(path):
@@ -45,8 +45,11 @@ class BankVPNGuard(unittest.TestCase):
 
     def test_resolver_scope(self):
         for variant, cfg in self.files.items():
-            ip = VARIANTS[variant]
-            wanted = [f"AND,((DEST-PORT,443),(IP-CIDR,{ip}/32,no-resolve)),DIRECT"] if ip else []
+            wanted = {
+                "": [],
+                "-AliDNS": ["AND,((DEST-PORT,443),(IP-CIDR,223.6.6.6/32,no-resolve)),DIRECT"],
+                "-DNSPod": ["AND,((DOMAIN,doh.pub),(DEST-PORT,443)),DIRECT"],
+            }[variant]
             with self.subTest(variant=variant):
                 self.assertEqual([s for s in cfg["[Rule]"] if not s.startswith("DOMAIN-SUFFIX,")], wanted)
 
@@ -65,8 +68,8 @@ class BankVPNGuard(unittest.TestCase):
                     expected = domains
                 self.assertEqual(domains, expected)
                 patterns = domains | {"*." + d for d in domains}
-                ip = VARIANTS[variant]
-                dns = f"https://{ip}/dns-query" if ip else "system"
+                server = VARIANTS[variant]
+                dns = f"https://{server}/dns-query" if server else "system"
                 self.assertCountEqual(cfg["[Host]"], [f"{h} = server:{dns}" for h in patterns])
                 for section, keys in [("[General]", ["real-ip", "skip-proxy"]), ("[MitM]", ["hostname"])]:
                     fields = [s.split(" = ", 1) for s in cfg[section]]

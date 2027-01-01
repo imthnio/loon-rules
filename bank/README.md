@@ -15,7 +15,7 @@
 - **流量仍走代理**。先看 Loon 请求记录中的目标和命中规则。[本地规则优先于插件规则](https://nsloon.app/docs/Rule/)，请检查是否有冲突。插件只跳过系统 HTTP 代理，不会让连接绕过 TUN。
 - **记录中只有 IP**。返回真实 IP 后，部分连接可能没有可供匹配的域名。可在主配置启用「SNI 辅助规则匹配」（[配置示例](https://nsloon.app/docs/Loon/config-example/)中的 `sni-sniffing = true`）。没有可识别域名的连接仍由原有 IP 规则处理。插件不会强制修改这一全局设置。
 - **银行提示使用代理**。若使用 HTTP Proxy 与 TUN 混合模式，可尝试将代理模式改为仅 TUN。此选项影响全部应用。插件无法隐藏系统 VPN 状态，[Stash 原作者](https://github.com/your98k/Rule-Hub/blob/main/Stash/BankVPNGuard.stoverride)也标注了建设银行的限制。若仍有提示，请断开 VPN 后重新打开银行 App。
-- **切换网络后解析失败**。先确认只启用一个版本，再试另一种 DNS。系统版不添加公共 DNS 服务器的直连规则。两个 DoH 版本各自只添加所选解析器 IP 的 443 端口直连规则，这条规则也可能命中其他应用到同一地址的连接。
+- **切换网络后解析失败**。先确认只启用一个版本，再试另一种 DNS。系统版不添加公共 DNS 服务器的直连规则。阿里云版只为 `223.6.6.6` 的 443 端口添加直连规则，DNSPod 版按[官方说明](https://cloud.tencent.com/document/product/302/110786)使用 `doh.pub`，只为该域名的 443 端口添加直连规则。这些规则也可能命中其他应用到同一地址的连接。
 
 ## 规则范围
 
